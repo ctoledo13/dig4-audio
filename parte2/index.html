@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parte 2 · Informativo de radio · Digitalización 4º ESO</title>
+<meta name="author" content="Carlos Alberto Toledo">
+<style>
+
+:root{--c1:#5b2a86;--c2:#ff7a00;--c3:#0f9d8a;--bg:#f6f4fb;--txt:#1d1b26;--card:#fff;--muted:#6b6880}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Ubuntu,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;font-size:17px}
+header.top{position:sticky;top:0;z-index:20;background:var(--c1);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+header.top .t{font-weight:700;font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top select{font-size:14px;padding:4px;border-radius:6px;border:0;max-width:52vw}
+.prog{height:5px;background:#e0d8ee}.prog div{height:100%;background:var(--c2);width:0;transition:width .3s}
+main{max-width:1020px;margin:0 auto;padding:18px 16px 90px}
+section.sec{display:none;animation:fade .35s}
+section.sec.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+h1{font-size:1.9em;margin:.2em 0;color:var(--c1)}
+h2{font-size:1.55em;color:var(--c1);margin:.3em 0 .5em;display:flex;align-items:center;gap:10px}
+h2 .num{background:var(--c2);color:#fff;border-radius:50%;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;font-size:.75em;flex:none}
+h3{color:#3d2a5c;margin:1.1em 0 .4em}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;margin:14px 0;box-shadow:0 2px 10px rgba(60,40,100,.08)}
+.key{background:#fff7ec;border-left:6px solid var(--c2);border-radius:10px;padding:12px 16px;margin:14px 0}
+.ojo{background:#ffecec;border-left:6px solid #d93838;border-radius:10px;padding:12px 16px;margin:14px 0}
+.tip{background:#e9f8f5;border-left:6px solid var(--c3);border-radius:10px;padding:12px 16px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mini{background:#fff;border:2px solid #e6def3;border-radius:12px;padding:12px}
+.mini b.big{font-size:1.25em;color:var(--c1)}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden;font-size:.95em}
+th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+th{background:var(--c1);color:#fff}
+tr:nth-child(even) td{background:#faf8fd}
+.formula{font-family:Consolas,monospace;background:#1d1b26;color:#ffd38a;padding:12px 14px;border-radius:10px;font-size:1.05em;overflow-x:auto}
+button,.btn{font:inherit;font-size:.95em;background:var(--c1);color:#fff;border:0;border-radius:9px;padding:8px 14px;cursor:pointer}
+button.alt{background:#fff;color:var(--c1);border:2px solid var(--c1)}
+button.org{background:var(--c2)}
+button:disabled{opacity:.45;cursor:default}
+nav.pn{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;z-index:20}
+nav.pn span{color:var(--muted);font-size:.9em}
+label{cursor:pointer}
+input[type=range]{width:100%}
+input[type=number],select.in{font:inherit;padding:5px 8px;border:2px solid #d8cdea;border-radius:8px;width:100%;background:#fff}
+.lab{font-size:.85em;color:var(--muted)}
+canvas{width:100%;background:#fff;border-radius:10px;border:1px solid #e3dcef;display:block}
+details.profe{background:#eef3ff;border:2px dashed #5876c9;border-radius:12px;padding:8px 14px;margin:16px 0}
+details.profe summary{cursor:pointer;font-weight:700;color:#2c4aa0}
+.quick{background:#fbf9ff;border:2px solid #e6def3;border-radius:12px;padding:12px 14px;margin:16px 0}
+.quick .q{font-weight:600;margin-bottom:8px}
+.quick .ops{display:flex;flex-wrap:wrap;gap:8px}
+.quick .ops button{background:#fff;color:var(--txt);border:2px solid #d8cdea}
+.quick .ops button.ok{background:#d9f5e3;border-color:#19a34a}
+.quick .ops button.ko{background:#fde2e2;border-color:#d32f2f}
+.quick .fb{margin-top:8px;font-size:.95em}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.steps button{background:#ece6f6;color:var(--c1);padding:6px 11px}
+.steps button.on{background:var(--c1);color:#fff}
+.stepbox{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;min-height:170px}
+.stepbox .ico{font-size:80px;text-align:center}
+@media(max-width:600px){.stepbox{grid-template-columns:1fr}.stepbox .ico{font-size:60px}}
+.chain{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:10px 0;font-size:28px;flex-wrap:wrap}
+.chain span.on{transform:scale(1.35);filter:drop-shadow(0 0 6px var(--c2))}
+.chain span{transition:.3s}
+.check li{list-style:none;margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;border:2px solid #eee}
+.check li.done{border-color:#19a34a;background:#f1fbf4}
+.check li label{display:flex;gap:10px;align-items:flex-start}
+.check input{transform:scale(1.4);margin-top:6px}
+.check{padding:0}
+.check ul{padding-left:20px;margin:6px 0 0}.check ul li{list-style:disc;border:0;background:none;padding:2px 0;margin:2px 0}
+kbd{background:#fff;border:1px solid #bbb;border-bottom-width:3px;border-radius:5px;padding:0 5px;font-family:monospace;font-size:.9em}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000;margin:10px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.partinfo{min-height:72px;background:#fff7ec;border-radius:10px;padding:10px 14px;margin-top:10px;border-left:6px solid var(--c2)}
+.badge{display:inline-block;background:var(--c3);color:#fff;border-radius:20px;padding:1px 10px;font-size:.8em;font-weight:600}
+.badge.r{background:#2c7be5}.badge.a{background:#d64fa0}
+.cover{border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#3b1764,#5b2a86 55%,#ff7a00);color:#fff;padding:28px 24px;position:relative}
+.cover h1{color:#fff;font-size:2.2em;margin:.1em 0}
+.cover p{opacity:.95;max-width:620px}
+.cover svg{width:100%;height:120px;display:block;margin-top:8px}
+.toc a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--c1);font-weight:600}
+.toc a:hover{background:#efe9f8}
+footer.sig{text-align:center;color:var(--muted);font-size:.85em;margin-top:30px}
+.res{font-size:1.05em;background:#f3effa;border-radius:10px;padding:10px 12px;margin-top:10px}
+.res b{color:var(--c1)}
+pre.tpl{background:#fff;border:2px dashed #cbbde3;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:.92em;white-space:pre-wrap;margin:6px 0}
+
+pre.tpl{background:#fff;border:2px dashed #cbbde3;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:.92em;white-space:pre-wrap;margin:6px 0}
+.tl{width:100%;height:auto;display:block;background:#fff;border-radius:12px;border:1px solid #e3dcef}
+.news{background:#fff;border-left:6px solid var(--c1);border-radius:10px;padding:12px 16px;margin:12px 0}
+.news h3{margin:.1em 0 .4em}
+.news pre{white-space:pre-wrap;font-family:inherit;margin:0 0 8px}
+audio{width:100%;margin-top:6px}
+.piece{background:#fff;border:2px solid #e6def3;border-radius:12px;padding:12px}
+.piece b.big{font-size:1.15em;color:var(--c1)}
+</style>
+</head>
+<body>
+<header class="top"><div class="t">📻 Parte 2 · Informativo de radio</div><select id="toc" aria-label="Ir a la sección"></select></header>
+<div class="prog"><div id="bar"></div></div>
+<main>
+
+<!-- ============ PORTADA ============ -->
+<section class="sec" data-t="Portada">
+ <div class="cover">
+  <div style="font-weight:700;letter-spacing:.08em;font-size:.85em;opacity:.85">DIGITALIZACIÓN 4º ESO · UNIDAD 3: ENTORNO DIGITAL Y CREACIÓN DE CONTENIDOS</div>
+  <h1>Parte 2 · Informativo de radio</h1>
+  <div style="font-size:1.2em;font-weight:600">Sintonía, cama musical, voces de IA y envolvente</div>
+  <p>«Hola, me llamo… y estas son las noticias». Vas a montar un boletín informativo como los de la radio: con su sintonía, su música de fondo y dos noticias leídas por una voz generada con inteligencia artificial.</p>
+  <svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><g id="covbars"></g></svg>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">🎯 Al terminar sabrás…</h3>
+  <ul>
+   <li>Qué piezas tiene un informativo de radio: <b>sintonía, cama musical, separador y locución</b>.</li>
+   <li>Convertir un texto en voz con una herramienta de <b>texto a voz (IA)</b>.</li>
+   <li>Trabajar con <b>varias pistas</b> y <b>colocar</b> cada audio en su momento.</li>
+   <li>Usar la <b>envolvente</b> para que la música baje cuando alguien habla.</li>
+   <li>Exportar la <b>mezcla</b> final en MP3.</li>
+  </ul>
+ </div>
+ <div class="card toc" id="toclist"><h3 style="margin-top:0">📑 Índice</h3></div>
+</section>
+
+<!-- ============ 1. QUÉ VAMOS A HACER ============ -->
+<section class="sec" data-t="1. ¿Qué vamos a hacer?">
+ <h2><span class="num">1</span>¿Qué vamos a hacer?</h2>
+ <p>Un <b>boletín informativo</b> de alrededor de 1 minuto y medio. Así tiene que quedar:</p>
+ <svg class="tl" viewBox="0 0 1000 360" role="img" aria-label="Esquema del informativo">
+  <g font-size="13" fill="#6b6880"><text x="150" y="22">0 s</text><text x="225" y="22">7 s</text><text x="560" y="22">≈ 45 s</text><text x="900" y="22">≈ 90 s</text></g>
+  <text x="10" y="58" font-size="14" font-weight="700" fill="#d64fa0">🎺 Sintonía</text>
+  <rect x="150" y="40" width="85" height="30" rx="6" fill="#d64fa0"/>
+  <text x="10" y="120" font-size="14" font-weight="700" fill="#0f9d8a">🎵 Cama</text>
+  <rect x="215" y="90" width="770" height="56" rx="6" fill="#0f9d8a" opacity=".22"/>
+  <polyline points="215,143 222,93 240,93 252,135 900,135 912,93 950,93 985,143" fill="none" stroke="#ff7a00" stroke-width="4"/>
+  <g fill="#ff7a00"><circle cx="240" cy="93" r="5"/><circle cx="252" cy="135" r="5"/><circle cx="900" cy="135" r="5"/><circle cx="912" cy="93" r="5"/></g>
+  <text x="560" y="128" font-size="12" fill="#0f9d8a" text-anchor="middle">cama BAJA mientras se habla</text>
+  <text x="10" y="186" font-size="14" font-weight="700" fill="#2c7be5">🎙️ Tu voz</text>
+  <rect x="245" y="168" width="98" height="30" rx="6" fill="#2c7be5"/><text x="294" y="188" font-size="10" fill="#fff" text-anchor="middle">«Hola, me llamo…»</text>
+  <text x="10" y="246" font-size="14" font-weight="700" fill="#5b2a86">🤖 Voz IA</text>
+  <rect x="345" y="228" width="215" height="30" rx="6" fill="#5b2a86"/><text x="452" y="248" font-size="12" fill="#fff" text-anchor="middle">Noticia 1</text>
+  <rect x="610" y="228" width="215" height="30" rx="6" fill="#5b2a86"/><text x="717" y="248" font-size="12" fill="#fff" text-anchor="middle">Noticia 2</text>
+  <rect x="830" y="228" width="68" height="30" rx="6" fill="#7d55a8"/><text x="864" y="248" font-size="11" fill="#fff" text-anchor="middle">Despedida</text>
+  <text x="10" y="306" font-size="14" font-weight="700" fill="#ff7a00">✨ Separador</text>
+  <rect x="565" y="288" width="40" height="30" rx="6" fill="#ff7a00"/>
+  <text x="150" y="350" font-size="12" fill="#ff7a00">La línea naranja es la envolvente de la cama: alta al principio, baja mientras se habla, sube al final y se funde.</text>
+ </svg>
+ <div class="key">📻 <b>Orden del boletín:</b> sintonía → presentación (tu voz) → noticia 1 → separador → noticia 2 → despedida → la música sube y se funde.</div>
+ <div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Ge8naLAvcoU" title="Música de fondo con Audacity y envolvente" allowfullscreen></iframe></div>
+ <p class="lab">📺 Vídeo de apoyo: cómo poner música de fondo a una narración con Audacity (desplazar pistas, amplificar y envolvente). En el vídeo es un cuento; tú harás un informativo, pero los pasos son los mismos. Si no se ve, <a href="https://www.youtube.com/watch?v=Ge8naLAvcoU" target="_blank" rel="noopener">ábrelo en YouTube</a>.</p>
+</section>
+
+<!-- ============ 2. PIEZAS ============ -->
+<section class="sec" data-t="2. Las piezas de un informativo">
+ <h2><span class="num">2</span>Las piezas de un informativo de radio</h2>
+ <p>Escucha cada pieza. Son los audios que vas a usar (creados para esta práctica, de uso libre).</p>
+ <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))">
+  <div class="piece"><b class="big">🎺 Sintonía</b><br>La música que identifica al programa. Suena <b>sola y fuerte</b> al principio, para que el oyente sepa que empiezan las noticias.<audio controls preload="none" src="audio/p2_sintonia.mp3"></audio><a class="lab" href="audio/p2_sintonia.mp3" download>⬇ Descargar MP3</a> · <a class="lab" href="audio/p2_sintonia.wav" download>WAV</a></div>
+  <div class="piece"><b class="big">🎵 Cama musical</b><br>La música de <b>fondo</b> que suena mientras alguien habla. Tiene que estar <b>baja</b> para que se entienda la voz, pero sin desaparecer.<audio controls preload="none" src="audio/p2_cama_noticias.mp3"></audio><a class="lab" href="audio/p2_cama_noticias.mp3" download>⬇ Descargar MP3</a> · <a class="lab" href="audio/p2_cama_noticias.wav" download>WAV</a></div>
+  <div class="piece"><b class="big">✨ Separador (o ráfaga)</b><br>Un sonido corto que <b>separa una noticia de otra</b>, como un punto y aparte sonoro.<audio controls preload="none" src="audio/p2_separador.mp3"></audio><a class="lab" href="audio/p2_separador.mp3" download>⬇ Descargar MP3</a> · <a class="lab" href="audio/p2_separador.wav" download>WAV</a></div>
+  <div class="piece"><b class="big">🎙️ Locución</b><br>Las <b>voces</b>: la presentación (la grabas tú) y las noticias y la despedida (las genera una voz de IA a partir de un texto).</div>
+ </div>
+ <div class="quick" data-ok="1"><div class="q">¿Qué pieza tiene que sonar BAJA mientras se leen las noticias?</div>
+  <div class="ops"><button>La sintonía</button><button>La cama musical</button><button>El separador</button></div>
+  <div class="fb" data-ok="✅ ¡Eso es! La cama acompaña de fondo." data-ko="❌ Piensa en cuál suena durante todo el boletín."></div></div>
+</section>
+
+<!-- ============ 3. TEXTO A VOZ ============ -->
+<section class="sec" data-t="3. Texto a voz con IA">
+ <h2><span class="num">3</span>Texto a voz: cuando la IA pone la voz</h2>
+ <p>Las herramientas de <b>texto a voz</b> (en inglés, <i>Text-to-Speech</i> o <b>TTS</b>) convierten un texto escrito en voz hablada. Las más modernas usan <b>inteligencia artificial</b> entrenada con miles de horas de voces reales, y por eso suenan tan naturales: respiran, hacen pausas y entonan las preguntas.</p>
+ <div class="card">
+  <h3 style="margin-top:0">🛠️ Cómo generar una noticia con TTSMaker</h3>
+  <ol>
+   <li>Entra en <a href="https://ttsmaker.com/es" target="_blank" rel="noopener"><b>ttsmaker.com/es</b></a> (gratis y sin registrarte).</li>
+   <li><b>Pega el texto</b> de la noticia (apartado 5).</li>
+   <li>Elige el idioma <b>español (España)</b> y una <b>voz</b>. Escucha varias y elige la que más te guste para un informativo.</li>
+   <li>Escribe el código de verificación (si lo pide) y pulsa <b>Convertir a voz</b>.</li>
+   <li>Escúchala y pulsa <b>Descargar</b>. Cambia el nombre del archivo: <code>p2_noticia1.mp3</code>.</li>
+  </ol>
+  <p class="lab" style="margin-bottom:0">¿No funciona? Prueba con <a href="https://www.narakeet.com/create/es-texto-a-voz-mp3.html" target="_blank" rel="noopener">Narakeet</a>, que permite crear varios audios gratis sin registrarse.</p>
+ </div>
+ <div class="tip">✍️ <b>Trucos para que la IA lea mejor:</b> escribe los números <b>con letras</b> si los lee raro; usa <b>puntos</b> para que haga pausas; si pronuncia mal una palabra, prueba a escribirla de otra forma o a cambiarla por un sinónimo.</div>
+ <div class="ojo">⚖️ <b>Ética de las voces de IA.</b> Hoy la IA puede <b>imitar la voz de una persona real</b> con solo unos segundos de grabación. Eso se usa para hacer bulos y estafas (por ejemplo, llamadas falsas que imitan la voz de un familiar). Por eso, normas básicas:
+  <ul style="margin:.4em 0 0">
+   <li>Usa solo las voces que ofrece la herramienta. <b>Nunca</b> clones la voz de otra persona sin su permiso.</li>
+   <li>Avisa siempre de que una voz está <b>generada con IA</b> (lo pondrás en la ficha).</li>
+   <li>Lee las <b>condiciones de uso</b>: TTSMaker indica que sus audios se pueden descargar y usar gratis.</li>
+  </ul></div>
+</section>
+
+<!-- ============ 4. HERRAMIENTAS AUDACITY ============ -->
+<section class="sec" data-t="4. Herramientas de Audacity">
+ <h2><span class="num">4</span>Herramientas de Audacity que vas a usar</h2>
+ <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))">
+  <div class="mini"><b class="big">📂 Varias pistas</b><br><b>Archivo → Importar → Audio…</b> y selecciona varios archivos a la vez (<kbd>Ctrl</kbd>+clic). Cada uno aparece en <b>su propia pista</b> y al reproducir <b>suenan todas a la vez</b>. Ponles nombre (▾ → Nombre…).</div>
+  <div class="mini"><b class="big">↔️ Desplazamiento en el tiempo</b><br>Herramienta con dos flechas (<kbd>F5</kbd>). Haz clic en un audio y <b>arrástralo</b> para que empiece antes o después. Para volver a seleccionar: herramienta <b>I</b> (<kbd>F1</kbd>).</div>
+  <div class="mini"><b class="big">🔊 Normalizar</b><br>Para que todas las voces tengan un volumen parecido: selecciona cada pista de voz → <b>Efecto → Normalizar…</b> a -1 dB.</div>
+  <div class="mini"><b class="big">〰️ Envolvente</b><br>Herramienta con dos líneas (<kbd>F2</kbd>). En la pista de la <b>cama</b>, haz clic para crear <b>puntos</b> y arrástralos hacia el centro para bajar el volumen. Para borrar un punto, sácalo de la pista.</div>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">🧪 Simulador de envolvente</h3>
+  <p class="lab" style="margin-top:0">¿Cuánto hay que bajar la cama para que la voz se entienda bien?</p>
+  <canvas id="envCv" height="210"></canvas>
+  <div class="grid2" style="margin-top:10px">
+   <div><span class="lab">Volumen de la cama mientras se habla: <b id="evV"></b> %</span><input type="range" id="evR" min="0" max="100" value="100"></div>
+   <div><span class="lab">Duración de la bajada: <b id="edV"></b> s</span><input type="range" id="edR" min="0.2" max="4" step="0.2" value="1"></div>
+  </div>
+  <div class="res" id="envMsg"></div>
+ </div>
+ <div class="ojo">⚠️ <b>Al exportar</b>, Audacity <b>mezcla todas las pistas</b> en un solo archivo y te avisa: pulsa <b>Aceptar</b>. Antes, comprueba que ninguna pista tiene pulsado <b>Silencio</b> o <b>Solo</b>.</div>
+</section>
+
+<!-- ============ 5. NOTICIAS ============ -->
+<section class="sec" data-t="5. Las noticias">
+ <h2><span class="num">5</span>Las noticias (elige dos)</h2>
+ <p>Son noticias redactadas para esta práctica. <b>Elige dos</b>, cópialas y conviértelas en voz con TTSMaker.</p>
+ <div class="news"><h3>📰 A · El aula de informática se convierte en una emisora</h3><pre id="n1">Los alumnos de cuarto de ESO han convertido el aula de informática en una auténtica emisora de radio. Durante las últimas semanas han aprendido a grabar, cortar y mezclar audio con Audacity, un programa libre y gratuito. Su objetivo es crear un pódcast con noticias del instituto, entrevistas y música de licencia libre. Según los propios estudiantes, lo más difícil no es usar el programa, sino perder la vergüenza al escuchar su propia voz grabada.</pre><button class="alt" data-copy="n1">📋 Copiar noticia</button></div>
+ <div class="news"><h3>📱 B · Millones de móviles olvidados en los cajones</h3><pre id="n2">En España hay millones de teléfonos móviles olvidados en los cajones de las casas. Estos aparatos contienen metales valiosos, como el oro, el cobre o el cobalto, que podrían recuperarse si se llevaran a un punto limpio. Los expertos recuerdan que alargar la vida del móvil, cambiándole la batería o la pantalla, es la forma más sencilla de reducir los residuos electrónicos. Antes de entregarlo, eso sí, conviene hacer una copia de seguridad y borrar todos los datos personales.</pre><button class="alt" data-copy="n2">📋 Copiar noticia</button></div>
+ <div class="news"><h3>🔐 C · Las contraseñas más usadas siguen siendo las más fáciles</h3><pre id="n3">Las contraseñas más usadas en Internet siguen siendo las más fáciles de adivinar. Combinaciones como uno, dos, tres, cuatro, cinco, seis, o la propia palabra contraseña, aparecen cada año en los primeros puestos de las listas. Los especialistas en ciberseguridad recomiendan usar frases largas, distintas para cada servicio, y activar la verificación en dos pasos siempre que sea posible. Así, aunque alguien descubra una contraseña, no podrá entrar en la cuenta sin un segundo código.</pre><button class="alt" data-copy="n3">📋 Copiar noticia</button></div>
+ <div class="news" style="border-left-color:#7d55a8"><h3>👋 Despedida (también con la IA o con tu voz)</h3><pre id="n4">Y esto ha sido todo por hoy. Gracias por escucharnos. ¡Hasta el próximo informativo!</pre><button class="alt" data-copy="n4">📋 Copiar despedida</button></div>
+</section>
+
+<!-- ============ 6. PRÁCTICA ============ -->
+<section class="sec" data-t="6. Práctica 2 paso a paso">
+ <h2><span class="num">6</span>Práctica 2 · Paso a paso</h2>
+ <div class="key">📥 <b>Material:</b> descarga la <b>sintonía</b>, la <b>cama</b> y el <b>separador</b> (apartado 2) en tu carpeta <code>Audacity_TuNombre</code>. 🎧 Auriculares y micrófono (solo para una frase).</div>
+ <p>Marca cada paso cuando lo termines (se queda guardado en este ordenador).</p>
+ <h3>🎙️ A · Prepara las voces</h3>
+ <ul class="check">
+  <li><label><input type="checkbox"><div><b>1. Noticias con IA.</b> Genera con TTSMaker las <b>dos noticias</b> que hayas elegido y descárgalas como <code>p2_noticia1.mp3</code> y <code>p2_noticia2.mp3</code>.</div></label></li>
+  <li><label><input type="checkbox"><div><b>2. Despedida.</b> Genera también la despedida (<code>p2_despedida.mp3</code>) o, si te atreves, grábala con tu voz.</div></label></li>
+  <li><label><input type="checkbox"><div><b>3. Tu presentación.</b> En Audacity, graba: <i>«Hola, me llamo [tu nombre] y estas son las noticias de 4º de ESO»</i>. Quita los silencios del principio y del final, normaliza a -1 dB y exporta como <code>p2_presentacion.wav</code>.</div></label></li>
+ </ul>
+ <h3>🎚️ B · Monta el informativo</h3>
+ <ul class="check">
+  <li><label><input type="checkbox"><div><b>4. Importa todo.</b> En un proyecto nuevo: <b>Archivo → Importar → Audio…</b> y selecciona a la vez la sintonía, la cama, el separador, tu presentación, las dos noticias y la despedida. Ponle nombre a cada pista.</div></label></li>
+  <li><label><input type="checkbox"><div><b>5. Coloca cada pieza</b> con la herramienta de desplazamiento ↔, siguiendo el esquema del apartado 1:<br>• la <b>sintonía</b> al principio (0 s);<br>• la <b>cama</b>, empezando un poco antes de que acabe la sintonía;<br>• tu <b>presentación</b>, justo después de la sintonía;<br>• la <b>noticia 1</b> después de la presentación, luego el <b>separador</b>, la <b>noticia 2</b> y la <b>despedida</b>.<br>Deja más o menos medio segundo entre una voz y la siguiente. Escucha el resultado desde el principio.</div></label></li>
+  <li><label><input type="checkbox"><div><b>6. Iguala las voces.</b> Si alguna noticia suena más fuerte o más floja que tu presentación, selecciónala → <b>Efecto → Normalizar…</b> a -1 dB.</div></label></li>
+ </ul>
+ <h3>〰️ C · Ajusta la cama</h3>
+ <ul class="check">
+  <li><label><input type="checkbox"><div><b>7. Envolvente.</b> En la pista de la <b>cama</b>, con la herramienta de envolvente, crea 4 puntos: antes de que hables (alto), cuando empiezas a hablar (bajo, más o menos 1/4), al terminar la despedida (bajo) y 1 s después (alto). Escucha: ¿se entienden bien todas las voces?</div></label></li>
+  <li><label><input type="checkbox"><div><b>8. Final.</b> Con la herramienta de selección, borra la cama que sobre, dejando unos <b>4-6 segundos</b> después de la despedida, y aplica <b>Efecto → Desvanecer progresivamente</b> a esos últimos segundos.</div></label></li>
+ </ul>
+ <h3>📤 D · Exporta y publica</h3>
+ <ul class="check">
+  <li><label><input type="checkbox"><div><b>9. Exporta la mezcla.</b> 📸 Haz una <b>captura</b> de Audacity donde se vean todas las pistas con su nombre y la envolvente. Después: <b>Archivo → Exportar → Exportar como MP3</b> → <code>p2_TuNombre_informativo.mp3</code>. Acepta el aviso de mezcla.</div></label></li>
+  <li><label><input type="checkbox"><div><b>10. Publica en Sites.</b> En tu subpágina <b>«Edición de audio»</b>, debajo de la Práctica 1, añade el título <b>Práctica 2 · Informativo de radio</b>. Inserta el MP3 (Drive → Compartir → Copiar enlace → <b>Insertar → Insertar → Por URL</b>), la captura y la ficha. Pulsa <b>Publicar</b> y comprueba que suena.</div></label></li>
+ </ul>
+ <div class="card">
+  <h3 style="margin-top:0">📝 Ficha (pégala en un cuadro de texto junto al audio)</h3>
+  <pre class="tpl" id="tpl1">Práctica 2 · Informativo de radio
+Presentado y montado por: [tu nombre]
+Noticias elegidas: …
+Voces de las noticias: generadas con IA en … (voz: …)
+Música (sintonía, cama y separador): creación propia del profesor, uso libre para la práctica
+Duración total: … s
+Número de pistas: …
+Volumen de la cama mientras se habla: más o menos … %
+Herramientas de Audacity que he usado: …
+¿Suena natural la voz de la IA? ¿Por qué?: …</pre>
+  <button class="alt" data-copy="tpl1">📋 Copiar plantilla</button>
+ </div>
+</section>
+
+<!-- ============ 7. EXTRA ============ -->
+<section class="sec" data-t="7. Refuerzo y ampliación">
+ <h2><span class="num">7</span>Refuerzo y ampliación</h2>
+ <h3><span class="badge r">REFUERZO</span> Si te atascas</h3>
+ <div class="grid2">
+  <div class="card"><b>R1 · Vídeo de apoyo.</b> Vuelve a ver el vídeo del apartado 1 con Audacity abierto, pausándolo y haciendo cada paso a la vez.</div>
+  <div class="card"><b>R2 · Versión mínima.</b> Si vas justo de tiempo, monta primero solo sintonía + presentación + una noticia + cama con envolvente. Cuando funcione, añade lo demás.</div>
+ </div>
+ <h3><span class="badge a">EXTRA · 2 PUNTOS</span> Periodista por un día</h3>
+ <div class="grid2">
+  <div class="card"><b>E1 · Tu propia noticia (1 p).</b> Escribe una noticia <b>real</b> de tu instituto o de tu pueblo (entre 60 y 90 palabras, respondiendo a qué, quién, cuándo y dónde). Conviértela en voz con IA y añádela como <b>tercera noticia</b>, con otro separador. Copia el texto en tu ficha.</div>
+  <div class="card"><b>E2 · ¿Humano o IA? (1 p).</b> Graba con tu voz una de las noticias y publícala junto a la versión de la IA. Escribe 3-4 líneas: ¿qué diferencias notas? ¿Podría alguien usar voces de IA para engañar? ¿Cómo lo detectarías?</div>
+ </div>
+</section>
+
+<!-- ============ 8. EVALUACIÓN ============ -->
+<section class="sec" data-t="8. Evaluación">
+ <h2><span class="num">8</span>¿Cómo se evalúa la Práctica 2?</h2>
+ <table>
+  <tr><th>Apartado</th><th>¿Qué tiene que haber en tu subpágina «Edición de audio»?</th><th>Puntos</th></tr>
+  <tr><td rowspan="7"><b>Práctica</b><br>(6 puntos)</td><td>Sección «Práctica 2 · Informativo de radio» con título y bien organizada</td><td>0,5</td></tr>
+  <tr><td>Presentación con tu voz justo después de la sintonía</td><td>0,5</td></tr>
+  <tr><td>Dos noticias y la despedida generadas con texto a voz, con el separador entre las noticias</td><td>1</td></tr>
+  <tr><td>Montaje en el orden correcto, sin huecos largos ni voces que se pisen</td><td>1</td></tr>
+  <tr><td>Envolvente: la cama baja mientras se habla y todas las voces se entienden bien</td><td>1,5</td></tr>
+  <tr><td>Final: la cama sube y se funde, sin cortes bruscos</td><td>0,5</td></tr>
+  <tr><td>MP3 insertado y que se reproduce, con la captura de las pistas y la ficha completa</td><td>1</td></tr>
+  <tr><td><b>Comportamiento en clase</b><br>(2 puntos)</td><td colspan="2">Trabajas en clase, usas el ordenador solo para la práctica y respetas el material y a los compañeros.</td></tr>
+  <tr><td><b>Extra</b><br>(2 puntos)</td><td>E1 tu propia noticia (1) + E2 ¿humano o IA? (1)</td><td>2</td></tr>
+  <tr><td colspan="2" style="text-align:right"><b>TOTAL</b></td><td><b>10</b></td></tr>
+ </table>
+ <div class="tip">💡 Con la práctica completa y buen trabajo en clase llegas al <b>8</b>. Para el <b>10</b>, haz el extra.</div>
+ <div class="card lab"><b>Créditos:</b> sintonía, cama musical y separador, creación propia para esta unidad (uso libre). Noticias redactadas por Carlos Alberto Toledo para esta práctica. Voces generadas con TTSMaker. Vídeo de apoyo enlazado desde YouTube.</div>
+</section>
+
+<footer class="sig">Apuntes elaborados por <b>Carlos Alberto Toledo</b> · Digitalización 4º ESO</footer>
+</main>
+<nav class="pn"><button class="alt" id="prev">◀ Anterior</button><span id="pos"></span><button id="next">Siguiente ▶</button></nav>
+
+<script>
+const secs=[...document.querySelectorAll('section.sec')];let cur=0;
+const toc=document.getElementById('toc'),tl=document.getElementById('toclist');
+secs.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.dataset.t;toc.appendChild(o);
+ if(i>0){const a=document.createElement('a');a.href='#';a.textContent=s.dataset.t;a.onclick=e=>{e.preventDefault();go(i)};tl.appendChild(a);}});
+function go(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));
+ toc.value=cur;document.getElementById('pos').textContent=(cur+1)+' / '+secs.length;
+ document.getElementById('bar').style.width=(cur/(secs.length-1)*100)+'%';
+ document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===secs.length-1;
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ window.scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'','#s'+cur)}catch(e){}setTimeout(drawEnv,50);}
+toc.onchange=()=>go(+toc.value);document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+
+(()=>{let g='';for(let x=4;x<600;x+=12){const h=x<90?20+Math.abs(Math.sin(x/7)*22):6+Math.abs(Math.sin(x/9)*Math.sin(x/53)*30);
+ g+=`<rect x="${x}" y="${60-h}" width="6" height="${2*h}" rx="3" fill="${x<90?'#ffd38a':'#fff'}" opacity=".8"/>`}document.getElementById('covbars').innerHTML=g;})();
+
+document.querySelectorAll('.quick').forEach(q=>{const ok=+q.dataset.ok,fb=q.querySelector('.fb');
+ q.querySelectorAll('.ops button').forEach((b,i)=>b.onclick=()=>{q.querySelectorAll('.ops button').forEach(x=>x.classList.remove('ok','ko'));
+  b.classList.add(i===ok?'ok':'ko');fb.textContent=i===ok?fb.dataset.ok:fb.dataset.ko;});});
+
+const cv=document.getElementById('envCv'),evR=document.getElementById('evR'),edR=document.getElementById('edR');
+function drawEnv(){if(!cv.clientWidth)return;const lvl=+evR.value/100,d=+edR.value;document.getElementById('evV').textContent=evR.value;document.getElementById('edV').textContent=d.toString().replace('.',',');
+ const W=cv.width=cv.clientWidth*2,H=cv.height=420,c=cv.getContext('2d');c.clearRect(0,0,W,H);const T=30,X=t=>t/T*W,v0=8,v1=22;
+ const g=t=>{if(t<v0-d)return 1;if(t<v0)return 1-(1-lvl)*(t-(v0-d))/d;if(t<v1)return lvl;if(t<v1+d)return lvl+(1-lvl)*(t-v1)/d;return 1};
+ c.fillStyle='#6b6880';c.font='22px sans-serif';c.fillText('🎵 Cama',8,26);c.fillText('🗣️ Voz',8,256);
+ c.strokeStyle='#0f9d8a';c.lineWidth=2;c.beginPath();for(let x=0;x<W;x+=3){const t=x/W*T,a=g(t)*(0.55+0.4*Math.abs(Math.sin(t*3.1)))*80;c.moveTo(x,120-a);c.lineTo(x,120+a)}c.stroke();
+ c.strokeStyle='#ff7a00';c.lineWidth=5;c.beginPath();for(let x=0;x<=W;x+=4){const y=120-g(x/W*T)*84;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+ c.strokeStyle='#5b2a86';c.beginPath();for(let x=X(v0);x<X(v1);x+=3){const t=x/W*T,a=(0.35+0.6*Math.abs(Math.sin(t*7)*Math.sin(t*1.3)))*70;c.moveTo(x,330-a);c.lineTo(x,330+a)}c.stroke();
+ const m=document.getElementById('envMsg');
+ m.innerHTML=lvl>0.45?'🔴 La cama está demasiado alta: <b>tapa la voz</b> y no se entienden las noticias.':lvl<0.08?'🟡 Casi no se oye la cama: <b>la voz se entiende</b>, pero se pierde el ambiente de radio.':'🟢 <b>¡Bien!</b> La voz se entiende y la música acompaña de fondo.';
+ if(d<0.4)m.innerHTML+=' ⚠️ La bajada es tan rápida que se nota un salto brusco.';}
+[evR,edR].forEach(e=>e.oninput=drawEnv);window.addEventListener('resize',drawEnv);
+
+(()=>{const boxes=[...document.querySelectorAll('.check input')];let saved=[];try{saved=JSON.parse(localStorage.getItem('dig4_p2n_check')||'[]')}catch(e){}
+ boxes.forEach((b,i)=>{b.checked=!!saved[i];b.closest('li').classList.toggle('done',b.checked);b.onchange=()=>{b.closest('li').classList.toggle('done',b.checked);try{localStorage.setItem('dig4_p2n_check',JSON.stringify(boxes.map(x=>x.checked)))}catch(e){}}});})();
+document.querySelectorAll('[data-copy]').forEach(b=>{const lab=b.textContent;b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent='✅ Copiado'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Pulsa Ctrl+C para copiar'}
+ setTimeout(()=>b.textContent=lab,2500)}});
+go(parseInt((location.hash||'#s0').slice(2))||0);
+</script>
+</body>
+</html>
